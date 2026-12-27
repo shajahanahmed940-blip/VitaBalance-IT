@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VitaBalance IT</title>
+<meta name="claude:search" content="Bilingual Italian and English demo shop for a weight wellness supplement brand. Browse sample products, open details, fill a cart and prepare a WhatsApp order. Emerald and amber mobile-first design.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfcfa;--card:#fff;--ink:#12302a;--mute:#566c66;--g:#0b6b57;--on:#fff;--gold:#e2a93b;--soft:#e8f3ee;--line:#d9e6e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1b18;--card:#152622;--ink:#e8f3ee;--mute:#a3bbb4;--g:#4fc3a5;--on:#08211b;--soft:#1a3029;--line:#2a443c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1b18;--card:#152622;--ink:#e8f3ee;--mute:#a3bbb4;--g:#4fc3a5;--on:#08211b;--soft:#1a3029;--line:#2a443c}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(110px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.w{max-width:1040px;margin:auto;padding:0 18px}
+.top{display:flex;align-items:center;gap:10px;padding-top:10px}.logo{font-weight:800;font-size:1.15rem;margin-right:auto}
+nav{display:flex;gap:18px;overflow-x:auto;padding-block:8px;white-space:nowrap}a{color:inherit;text-decoration:none}nav a:hover{color:var(--g)}
+button,.btn,input,select,textarea{font:inherit;border-radius:12px}
+button,.btn{cursor:pointer;border:1px solid var(--g);background:var(--g);color:var(--on);padding:9px 16px;font-weight:600;display:inline-block;transition:transform .2s,filter .2s}
+button:hover,.btn:hover{filter:brightness(1.1);transform:translateY(-2px)}button:active{transform:scale(.97)}
+.alt{background:none;color:var(--g)}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.demo{background:var(--soft);font-size:.8rem;text-align:center;padding:6px 14px}
+h1{font-size:clamp(2.2rem,8vw,3.8rem);line-height:1.05;letter-spacing:-.03em;margin:0 0 16px;font-weight:800}
+h2{font-size:1.7rem;line-height:1.2;margin:0 0 18px}h3{margin:10px 0 4px}p{margin:0 0 12px}.m{color:var(--mute)}
+section{padding:48px 0}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.hero{align-items:center}
+.stage{background:var(--soft);border-radius:50% 50% 24px 24px;height:300px;display:flex;justify-content:center;align-items:flex-end;gap:14px;padding:30px}
+.jar{width:74px;height:120px;background:var(--g);border-radius:18px 18px 12px 12px;border-top:18px solid var(--gold);position:relative;animation:f 5s ease-in-out infinite}
+.jar:after{content:"";position:absolute;inset:32px 0 30px;background:var(--card)}
+.jar:nth-child(2){height:170px;width:92px;animation-delay:-2s}.jar:nth-child(3){animation-delay:-3.5s}
+@keyframes f{50%{transform:translateY(-10px)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--g)}
+.pic{height:150px;background:var(--soft);border-radius:14px;display:flex;align-items:center;justify-content:center}.pic .jar{animation:none;height:105px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.price{font-size:1.3rem;font-weight:800;margin-right:auto}.star{color:var(--gold)}
+.slider{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory}.slider>*{flex:0 0 min(85%,320px);scroll-snap-align:start}
+.step b{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#12302a}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600}
+form{display:grid;gap:10px;max-width:520px}input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+dialog{background:var(--card);color:var(--ink);border:0;border-radius:20px;width:min(94vw,520px);max-height:86vh;padding:20px}dialog::backdrop{background:#0008}dialog[open]{animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateY(20px)}}
+.wa{position:fixed;right:16px;bottom:16px;padding-bottom:calc(9px + env(safe-area-inset-bottom,0px));z-index:4;border-radius:40px}
+footer{border-top:1px solid var(--line);padding:30px 0 100px;font-size:.9rem}
+.js section{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.js section.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js section{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<div class="top"><a class="logo" href="#home">VitaBalance IT</a><button class="alt" id="lang"></button><button id="cartBtn" aria-label="Carrello / Cart">🛒 <span id="n">0</span></button></div>
+<nav><a href="#home">Home</a><a href="#products" data-t="Prodotti|Products"></a><a href="#about" data-t="Chi siamo|About"></a><a href="#reviews" data-t="Recensioni|Reviews"></a><a href="#faq">FAQ</a><a href="#contact" data-t="Contatti|Contact"></a></nav>
+</div></header>
+<div class="demo" data-t="Anteprima: prodotti, prezzi, voti e recensioni sono esempi. Nessun pagamento viene elaborato.|Preview: products, prices, ratings and reviews are samples. No payment is processed."></div>
+<main class="w">
+<section id="home" class="grid hero">
+<div><h1 data-t="Il tuo equilibrio, un’abitudine alla volta|Your balance, one habit at a time"></h1><p class="m" data-t="Integratori per accompagnare una gestione sana del peso, con consegna in tutta Italia.|Supplements to support healthy weight management, delivered across Italy."></p><a class="btn" href="#products" data-t="Scopri i Prodotti|Shop Now"></a></div>
+<div class="stage" aria-hidden="true"><i class="jar"></i><i class="jar"></i><i class="jar"></i></div>
+</section>
+<div class="grid" id="trust"></div>
+<section id="products"><h2 data-t="I nostri prodotti|Our products"></h2><div class="grid" id="list"></div></section>
+<section id="about"><h2 data-t="Perché sceglierci e come funziona|Why choose us and how it works"></h2><p class="m" data-t="Selezioniamo prodotti dr.cas e ti aiutiamo a ordinarli in modo semplice, senza promesse miracolose.|We select dr.cas products and make ordering simple, with no miracle promises."></p><div class="grid" id="steps"></div></section>
+<section id="reviews"><h2 data-t="Recensioni di esempio|Sample reviews"></h2><div class="slider" id="revs" tabindex="0"></div></section>
+<section id="faq"><h2 data-t="Domande frequenti|Frequently asked questions"></h2><div id="faqs"></div></section>
+<section id="contact"><h2 data-t="Ordine rapido e contatti|Quick order and contact"></h2>
+<form id="form">
+<label><span data-t="Nome|Name"></span><input name="nome" required autocomplete="name"></label>
+<label><span data-t="Telefono / WhatsApp|Phone / WhatsApp"></span><input name="tel" type="tel" required autocomplete="tel"></label>
+<label><span data-t="Città in Italia|City in Italy"></span><input name="city" required></label>
+<label><span data-t="Prodotto|Product"></span><select name="prod" id="sel"></select></label>
+<label><span data-t="Messaggio|Message"></span><textarea name="msg" rows="3"></textarea></label>
+<label class="row"><input type="checkbox" required style="width:auto"><span data-t="Ho letto la Privacy Policy|I have read the Privacy Policy"></span></label>
+<button data-t="Invia su WhatsApp|Send on WhatsApp"></button>
+<p id="out" role="status" style="white-space:pre-line"></p>
+</form></section>
+</main>
+<footer><div class="w"><div class="row" id="legal"></div><p class="m" data-t="Gli integratori alimentari non sostituiscono una dieta varia ed equilibrata e uno stile di vita sano. I risultati possono variare. In gravidanza, allattamento, con patologie o farmaci, consulta il medico.|Food supplements do not replace a varied, balanced diet and a healthy lifestyle. Results may vary. If pregnant, breastfeeding, ill or on medication, ask your doctor."></p></div></footer>
+<a class="btn wa" id="wa" href="#contact">WhatsApp</a>
+<dialog id="dlg"><div id="body"></div><p><button class="alt" id="close" data-t="Chiudi|Close"></button></p></dialog>
+<script>
+// Replace with your number, digits only, e.g. 39XXXXXXXXXX
+const WHATSAPP="";
+let L=0,cart={},view=null;
+const $=s=>document.querySelector(s),T=s=>s.split("|")[L];
+const P=[
+["Fibra Balance|Fibre Balance",19.9,"4.8","Fibre per il senso di sazietà nella routine quotidiana|Fibre for a fuller feeling in your daily routine","Fibre vegetali|Plant fibres"],
+["Metabolic Tè Verde|Green Tea Metabolic",22.5,"4.6","Estratto vegetale per la tua routine di benessere|A plant extract for your wellness routine","Estratto di tè verde|Green tea extract"],
+["Drena Fresh|Drain Fresh",17.9,"4.5","Supporto al drenaggio dei liquidi|Supports fluid drainage","Betulla, ananas|Birch, pineapple"],
+["Cromo Equilibrio|Chromium Balance",14.9,"4.7","Il cromo contribuisce a mantenere normali livelli di glucosio nel sangue|Chromium helps maintain normal blood glucose levels","Cromo|Chromium"],
+["Proteine Pasto Smart|Smart Protein Shake",29.9,"4.6","Proteine per completare spuntini equilibrati|Protein to round out balanced snacks","Proteine del latte (contiene latte)|Milk protein (contains milk)"]];
+const eur=v=>v.toLocaleString(L?"en-IE":"it-IT",{style:"currency",currency:"EUR"});
+const LEGAL=[["Privacy Policy|Privacy Policy","Bozza: indicare titolare, dati raccolti, finalità, conservazione e diritti GDPR.|Draft: state controller, data collected, purposes, retention and GDPR rights."],["Cookie Policy|Cookie Policy","Questa anteprima non usa cookie di profilazione. Aggiornare se si aggiungono strumenti di analisi.|This preview uses no profiling cookies. Update if analytics are added."],["Termini e Condizioni|Terms & Conditions","Bozza: indicare ragione sociale, P.IVA, prezzi, pagamenti, consegna e garanzia.|Draft: state company name, VAT number, prices, payment, delivery and warranty."],["Resi|Returns","Bozza: recesso entro 14 giorni. I prodotti sigillati aperti possono essere esclusi per motivi igienici.|Draft: 14-day withdrawal. Unsealed hygiene-sensitive products may be excluded."]];
+function show(h){$("#body").innerHTML=h;if(!$("#dlg").open)$("#dlg").showModal()}
+function detail(i){view=()=>detail(i);const p=P[i];show(`<div class="pic"><i class="jar"></i></div><h2>${T(p[0])}</h2><p>${T(p[3])}</p><h3>${T("Ingrediente principale|Key ingredient")}</h3><p>${T(p[4])}</p><h3>${T("Uso|Usage")}</h3><p>${T("Segui dose e avvertenze in etichetta. Non superare la dose giornaliera.|Follow the label’s dose and warnings. Do not exceed the daily dose.")}</p><h3>${T("Consegna in Italia|Delivery in Italy")}</h3><p>${T("Stima 2–5 giorni lavorativi (da confermare).|Estimated 2–5 working days (to be confirmed).")}</p><div class="row"><span class="price">${eur(p[1])}</span><button data-add="${i}">${T("Aggiungi|Add to cart")}</button><button class="alt" data-order="${i}">${T("Ordine rapido|Quick order")}</button></div>`)}
+const summary=()=>Object.entries(cart).map(([i,q])=>q+" × "+T(P[i][0])).join(", ");
+function bag(){view=bag;const k=Object.keys(cart);show(`<h2>${T("Carrello|Cart")}</h2>`+(k.length?k.map(i=>`<p class="row"><span style="margin-right:auto">${cart[i]} × ${T(P[i][0])}</span>${eur(cart[i]*P[i][1])}<button class="alt" data-del="${i}" aria-label="${T("Togli uno|Remove one")}">−</button></p>`).join("")+`<p class="price">${T("Totale|Total")}: ${eur(k.reduce((s,i)=>s+cart[i]*P[i][1],0))}</p><button data-order="cart">${T("Procedi all’ordine|Continue to order")}</button>`:`<p>${T("Il carrello è vuoto. Aggiungi un prodotto dal catalogo.|Your cart is empty. Add a product from the catalogue.")}</p>`))}
+function render(){
+document.documentElement.lang=L?"en":"it";$("#lang").textContent=L?"IT":"EN";
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T(e.dataset.t));
+$("#trust").innerHTML=["🚚 Spedizione rapida in tutta Italia|🚚 Fast shipping across Italy","🌿 Qualità originale dr.cas|🌿 Original dr.cas quality","🔒 Checkout sicuro|🔒 Secure checkout","💬 Assistenza clienti|💬 Customer support"].map(x=>`<div class="card">${T(x)}</div>`).join("");
+$("#list").innerHTML=P.map((p,i)=>`<article class="card"><div class="pic"><i class="jar"></i></div><h3>${T(p[0])}</h3><p class="m">${T(p[3])}</p><p><span class="star">★</span> ${p[2]} <span class="m">(${T("esempio|sample")})</span></p><div class="row"><span class="price">${eur(p[1])}</span><button class="alt" data-view="${i}">${T("Dettagli|View Details")}</button><button data-add="${i}">${T("Ordina|Order Now")}</button></div></article>`).join("");
+$("#steps").innerHTML=["🔎 Scegli|🔎 Choose|Leggi ingredienti e avvertenze.|Read ingredients and warnings.","📱 Ordina|📱 Order|Invia la richiesta e confermiamo i dettagli.|Send your request and we confirm the details.","🥗 Costruisci l’abitudine|🥗 Build the habit|Abbina dieta equilibrata e movimento.|Pair with a balanced diet and activity."].map((x,i)=>{const a=x.split("|");return`<div class="card step"><b>${i+1}</b><h3>${a[L]}</h3><p class="m">${a[2+L]}</p></div>`}).join("");
+$("#revs").innerHTML=[["Giulia, Milano","Ordine semplice e informazioni chiare.|Easy order and clear information."],["Marco, Roma","Assistenza gentile su WhatsApp.|Friendly support on WhatsApp."],["Sara, Bari","Pacco curato, lo uso nella mia routine.|Neatly packed, now part of my routine."]].map(r=>`<figure class="card" style="margin:0"><span class="star">★★★★★</span><p>${T(r[1])}</p><figcaption class="m">${r[0]} (${T("esempio|sample")})</figcaption></figure>`).join("");
+$("#faqs").innerHTML=["Quanto dura la spedizione?|How long is shipping?|Stima di 2–5 giorni lavorativi; isole e zone remote possono richiedere di più.|Estimated 2–5 working days; islands and remote areas may take longer.","Come si usano i prodotti?|How do I use the products?|Segui l’etichetta e chiedi a medico o farmacista in caso di dubbi.|Follow the label and ask a doctor or pharmacist if unsure.","Posso fare un reso?|Can I return an order?|Hai 14 giorni per il recesso, con le eccezioni per prodotti aperti indicate nella pagina Resi.|You have 14 days to withdraw, with exceptions for opened products set out under Returns."].map(x=>{const a=x.split("|");return`<details><summary>${a[L]}</summary><p>${a[2+L]}</p></details>`}).join("");
+const s=$("#sel").selectedIndex;
+$("#sel").innerHTML=(Object.keys(cart).length?`<option value="cart">${T("Il mio carrello|My cart")}</option>`:"")+P.map((p,i)=>`<option value="${i}">${T(p[0])}</option>`).join("");
+if(s>=0)$("#sel").selectedIndex=s;
+$("#legal").innerHTML=["home|Home|Home","products|Prodotti|Products","about|Chi siamo|About","faq|FAQ|FAQ","contact|Contatti|Contact"].map(x=>{const a=x.split("|");return`<a href="#${a[0]}">${a[1+L]}</a>`}).join("")+LEGAL.map((l,i)=>`<button class="alt" data-legal="${i}">${T(l[0])}</button>`).join("");
+$("#n").textContent=Object.values(cart).reduce((a,b)=>a+b,0);
+}
+function legal(i){view=()=>legal(i);show(`<h2>${T(LEGAL[i][0])}</h2><p>${T(LEGAL[i][1])}</p>`)}
+document.addEventListener("click",e=>{
+const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(b.id==="lang"){L=1-L;$("#out").textContent="";render()}
+else if(b.id==="cartBtn")bag();
+else if(b.id==="close")$("#dlg").close();
+else if(d.view)detail(+d.view);
+else if(d.legal)legal(+d.legal);
+else if(d.add){cart[d.add]=(cart[d.add]||0)+1;render();bag()}
+else if(d.del){if(!--cart[d.del])delete cart[d.del];render();bag()}
+else if(d.order){$("#dlg").close();render();$("#sel").value=d.order;$("#contact").scrollIntoView()}
+});
+$("#form").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target),v=f.get("prod");
+const text=[T("Ordine VitaBalance IT|VitaBalance IT order"),f.get("nome"),f.get("tel"),f.get("city"),v==="cart"?summary():T(P[v][0]),f.get("msg")].filter(Boolean).join("\n");
+if(!WHATSAPP){$("#out").textContent=T("Demo: nulla è stato inviato. Il numero WhatsApp non è ancora configurato. Anteprima:|Demo: nothing was sent. The WhatsApp number is not set up yet. Preview:")+"\n"+text;return}
+open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(text),"_blank")});
+if(WHATSAPP){$("#wa").href="https://wa.me/"+WHATSAPP;$("#wa").target="_blank"}
+render();
+if("IntersectionObserver"in window){document.documentElement.classList.add("js");const o=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){x.target.classList.add("on");o.unobserve(x.target)}}),{threshold:.05});document.querySelectorAll("section").forEach(s=>o.observe(s))}
+</script>
+</body>
+</html>
