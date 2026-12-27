@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>VitaBalance IT</title>
 <meta name="claude:search" content="Bilingual Italian and English demo shop for a weight wellness supplement brand. Browse sample products, open details, fill a cart and prepare a WhatsApp order. Emerald and amber mobile-first design.">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&amp;display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbfcfa;--card:#fff;--ink:#12302a;--mute:#566c66;--g:#0b6b57;--on:#fff;--gold:#e2a93b;--soft:#e8f3ee;--line:#d9e6e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1b18;--card:#152622;--ink:#e8f3ee;--mute:#a3bbb4;--g:#4fc3a5;--on:#08211b;--soft:#1a3029;--line:#2a443c}}
@@ -46,6 +46,8 @@ dialog{background:var(--card);color:var(--ink);border:0;border-radius:20px;width
 footer{border-top:1px solid var(--line);padding:30px 0 100px;font-size:.9rem}
 .js section{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.js section.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js section{opacity:1;transform:none}}
+#cart{margin:0 0 0 auto;height:100%;max-height:100%;width:min(100%,420px);border-radius:20px 0 0 20px}
+.item{border-bottom:1px solid var(--line);padding:12px 0}.cap{font-size:.8rem;color:var(--mute);margin:8px 0}#cart input,#cart textarea{margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -73,16 +75,21 @@ footer{border-top:1px solid var(--line);padding:30px 0 100px;font-size:.9rem}
 <label><span data-t="Messaggio|Message"></span><textarea name="msg" rows="3"></textarea></label>
 <label class="row"><input type="checkbox" required style="width:auto"><span data-t="Ho letto la Privacy Policy|I have read the Privacy Policy"></span></label>
 <button data-t="Invia su WhatsApp|Send on WhatsApp"></button>
-<p id="out" role="status" style="white-space:pre-line"></p>
+<p class="cap" data-t="Si apre WhatsApp con il messaggio già compilato: premi Invia per inoltrarlo.|WhatsApp opens with your message pre-filled: tap Send to deliver it."></p>
+<p class="cap" id="sum" role="status"></p>
 </form></section>
 </main>
 <footer><div class="w"><div class="row" id="legal"></div><p class="m" data-t="Gli integratori alimentari non sostituiscono una dieta varia ed equilibrata e uno stile di vita sano. I risultati possono variare. In gravidanza, allattamento, con patologie o farmaci, consulta il medico.|Food supplements do not replace a varied, balanced diet and a healthy lifestyle. Results may vary. If pregnant, breastfeeding, ill or on medication, ask your doctor."></p></div></footer>
-<a class="btn wa" id="wa" href="#contact">WhatsApp</a>
+<a class="btn wa" id="wa" href="https://wa.me/8801619837667" target="_blank" rel="noopener">WhatsApp</a>
 <dialog id="dlg"><div id="body"></div><p><button class="alt" id="close" data-t="Chiudi|Close"></button></p></dialog>
+<dialog id="cart" aria-labelledby="ct"><div class="row"><h2 id="ct" style="margin:0 auto 0 0" data-t="Il tuo carrello|Your cart"></h2><button class="alt" id="cartClose" aria-label="Chiudi / Close">✕</button></div>
+<div id="items"></div>
+<div id="buy"><p class="row"><span id="count" style="margin-right:auto"></span><span class="price" id="total" style="margin:0"></span></p>
+<input data-f="nome" data-p="Nome|Name" autocomplete="name"><input data-f="tel" data-p="Telefono|Phone" type="tel" autocomplete="tel"><input data-f="city" data-p="Città|City"><textarea data-f="msg" data-p="Messaggio|Message" rows="2"></textarea>
+<div class="row"><button id="checkout" data-t="Ordina su WhatsApp|Checkout on WhatsApp"></button><button class="alt" id="clear" data-t="Svuota carrello|Clear cart"></button></div>
+<p class="cap" data-t="Si apre WhatsApp con l’ordine già compilato: premi Invia per inoltrarlo.|WhatsApp opens with your order pre-filled: tap Send to deliver it."></p></div></dialog>
 <script>
 const WHATSAPP="8801619837667";
-
-const WHATSAPP="";
 let L=0,cart={},view=null;
 const $=s=>document.querySelector(s),T=s=>s.split("|")[L];
 const P=[
@@ -92,42 +99,65 @@ const P=[
 ["Cromo Equilibrio|Chromium Balance",14.9,"4.7","Il cromo contribuisce a mantenere normali livelli di glucosio nel sangue|Chromium helps maintain normal blood glucose levels","Cromo|Chromium"],
 ["Proteine Pasto Smart|Smart Protein Shake",29.9,"4.6","Proteine per completare spuntini equilibrati|Protein to round out balanced snacks","Proteine del latte (contiene latte)|Milk protein (contains milk)"]];
 const eur=v=>v.toLocaleString(L?"en-IE":"it-IT",{style:"currency",currency:"EUR"});
-const LEGAL=[["Privacy Policy|Privacy Policy","Bozza: indicare titolare, dati raccolti, finalità, conservazione e diritti GDPR.|Draft: state controller, data collected, purposes, retention and GDPR rights."],["Cookie Policy|Cookie Policy","Questa anteprima non usa cookie di profilazione. Aggiornare se si aggiungono strumenti di analisi.|This preview uses no profiling cookies. Update if analytics are added."],["Termini e Condizioni|Terms & Conditions","Bozza: indicare ragione sociale, P.IVA, prezzi, pagamenti, consegna e garanzia.|Draft: state company name, VAT number, prices, payment, delivery and warranty."],["Resi|Returns","Bozza: recesso entro 14 giorni. I prodotti sigillati aperti possono essere esclusi per motivi igienici.|Draft: 14-day withdrawal. Unsealed hygiene-sensitive products may be excluded."]];
+const LEGAL=[["Privacy Policy|Privacy Policy","Bozza: i dati dell’ordine sono inviati tramite WhatsApp a un numero in Bangladesh (+880), fuori dall’UE. Indicare titolare, finalità, conservazione, garanzie per il trasferimento e diritti GDPR.|Draft: order details are sent through WhatsApp to a number in Bangladesh (+880), outside the EU. State controller, purposes, retention, transfer safeguards and GDPR rights."],["Cookie Policy|Cookie Policy","Questa anteprima non usa cookie di profilazione. Aggiornare se si aggiungono strumenti di analisi.|This preview uses no profiling cookies. Update if analytics are added."],["Termini e Condizioni|Terms & Conditions","Bozza: indicare ragione sociale, P.IVA, prezzi, pagamenti, consegna e garanzia.|Draft: state company name, VAT number, prices, payment, delivery and warranty."],["Resi|Returns","Bozza: recesso entro 14 giorni. I prodotti sigillati aperti possono essere esclusi per motivi igienici.|Draft: 14-day withdrawal. Unsealed hygiene-sensitive products may be excluded."]];
 function show(h){$("#body").innerHTML=h;if(!$("#dlg").open)$("#dlg").showModal()}
-function detail(i){view=()=>detail(i);const p=P[i];show(`<div class="pic"><i class="jar"></i></div><h2>${T(p[0])}</h2><p>${T(p[3])}</p><h3>${T("Ingrediente principale|Key ingredient")}</h3><p>${T(p[4])}</p><h3>${T("Uso|Usage")}</h3><p>${T("Segui dose e avvertenze in etichetta. Non superare la dose giornaliera.|Follow the label’s dose and warnings. Do not exceed the daily dose.")}</p><h3>${T("Consegna in Italia|Delivery in Italy")}</h3><p>${T("Stima 2–5 giorni lavorativi (da confermare).|Estimated 2–5 working days (to be confirmed).")}</p><div class="row"><span class="price">${eur(p[1])}</span><button data-add="${i}">${T("Aggiungi|Add to cart")}</button><button class="alt" data-order="${i}">${T("Ordine rapido|Quick order")}</button></div>`)}
-const summary=()=>Object.entries(cart).map(([i,q])=>q+" × "+T(P[i][0])).join(", ");
-function bag(){view=bag;const k=Object.keys(cart);show(`<h2>${T("Carrello|Cart")}</h2>`+(k.length?k.map(i=>`<p class="row"><span style="margin-right:auto">${cart[i]} × ${T(P[i][0])}</span>${eur(cart[i]*P[i][1])}<button class="alt" data-del="${i}" aria-label="${T("Togli uno|Remove one")}">−</button></p>`).join("")+`<p class="price">${T("Totale|Total")}: ${eur(k.reduce((s,i)=>s+cart[i]*P[i][1],0))}</p><button data-order="cart">${T("Procedi all’ordine|Continue to order")}</button>`:`<p>${T("Il carrello è vuoto. Aggiungi un prodotto dal catalogo.|Your cart is empty. Add a product from the catalogue.")}</p>`))}
+function detail(i){view=()=>detail(i);const p=P[i];show(`<div class="pic"><i class="jar"></i></div><h2>${T(p[0])}</h2><p>${T(p[3])}</p><h3>${T("Ingrediente principale|Key ingredient")}</h3><p>${T(p[4])}</p><h3>${T("Uso|Usage")}</h3><p>${T("Segui dose e avvertenze in etichetta. Non superare la dose giornaliera.|Follow the label’s dose and warnings. Do not exceed the daily dose.")}</p><h3>${T("Consegna in Italia|Delivery in Italy")}</h3><p>${T("Stima 2–5 giorni lavorativi (da confermare).|Estimated 2–5 working days (to be confirmed).")}</p><div class="row"><span class="price">${eur(p[1])}</span><button data-add="${i}">${T("Aggiungi al carrello|Add to Cart")}</button><button class="alt" data-order="${i}">${T("Ordine rapido|Quick order")}</button></div>`)}
+const F=()=>$("#form").elements,ids=()=>Object.keys(cart),qty=()=>ids().reduce((a,i)=>a+cart[i],0),total=()=>ids().reduce((a,i)=>a+cart[i]*P[i][1],0);
+let picked=false;
+function renderCart(){
+$("#items").innerHTML=ids().length?ids().map(i=>`<div class="item"><b>${T(P[i][0])}</b><div class="m">${eur(P[i][1])} ${T("cad.|each")}</div><div class="row"><button class="alt" data-dec="${i}" aria-label="${T("Diminuisci|Decrease")}">−</button><span>${cart[i]}</span><button class="alt" data-add="${i}" aria-label="${T("Aumenta|Increase")}">+</button><span style="margin:0 auto">${T("Subtotale|Subtotal")}: <b>${eur(cart[i]*P[i][1])}</b></span><button class="alt" data-del="${i}">${T("Rimuovi|Remove")}</button></div></div>`).join(""):`<p>${T("Il carrello è vuoto. Aggiungi un prodotto dal catalogo.|Your cart is empty. Add a product from the catalogue.")}</p>`;
+$("#buy").hidden=!ids().length;
+$("#count").textContent=T("Articoli|Items")+": "+qty();
+$("#total").textContent=T("Totale|Total")+": "+eur(total());
+document.querySelectorAll("[data-p]").forEach(e=>{e.placeholder=T(e.dataset.p);e.setAttribute("aria-label",e.placeholder);e.value=F()[e.dataset.f].value});
+}
+function openCart(){if($("#dlg").open)$("#dlg").close();renderCart();if(!$("#cart").open)$("#cart").showModal()}
+function message(product){
+const f=F(),out=[T("Ordine VitaBalance IT|VitaBalance IT order"),T("Nome|Name")+": "+f.nome.value,T("Telefono|Phone")+": "+f.tel.value,T("Città|City")+": "+f.city.value];
+if(product==="cart"&&ids().length){ids().forEach(i=>out.push(`${cart[i]} × ${T(P[i][0])} = ${eur(cart[i]*P[i][1])}`));out.push(T("Totale|Total")+": "+eur(total()))}
+else if(product!==null&&P[product])out.push(`1 × ${T(P[product][0])}`,T("Totale|Total")+": "+eur(P[product][1]));
+out.push(T("Messaggio|Message")+": "+f.msg.value);
+return "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(out.join("\n"));
+}
+function send(product){const u=message(product),w=window.open(u,"_blank");if(w)w.opener=null;else location.href=u}
 function render(){
 document.documentElement.lang=L?"en":"it";$("#lang").textContent=L?"IT":"EN";
 document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T(e.dataset.t));
 $("#trust").innerHTML=["🚚 Spedizione rapida in tutta Italia|🚚 Fast shipping across Italy","🌿 Qualità originale dr.cas|🌿 Original dr.cas quality","🔒 Checkout sicuro|🔒 Secure checkout","💬 Assistenza clienti|💬 Customer support"].map(x=>`<div class="card">${T(x)}</div>`).join("");
-$("#list").innerHTML=P.map((p,i)=>`<article class="card"><div class="pic"><i class="jar"></i></div><h3>${T(p[0])}</h3><p class="m">${T(p[3])}</p><p><span class="star">★</span> ${p[2]} <span class="m">(${T("esempio|sample")})</span></p><div class="row"><span class="price">${eur(p[1])}</span><button class="alt" data-view="${i}">${T("Dettagli|View Details")}</button><button data-add="${i}">${T("Ordina|Order Now")}</button></div></article>`).join("");
+$("#list").innerHTML=P.map((p,i)=>`<article class="card"><div class="pic"><i class="jar"></i></div><h3>${T(p[0])}</h3><p class="m">${T(p[3])}</p><p><span class="star">★</span> ${p[2]} <span class="m">(${T("esempio|sample")})</span></p><div class="row"><span class="price">${eur(p[1])}</span><button class="alt" data-view="${i}">${T("Dettagli|View Details")}</button><button data-add="${i}">${T("Aggiungi al carrello|Add to Cart")}</button></div></article>`).join("");
 $("#steps").innerHTML=["🔎 Scegli|🔎 Choose|Leggi ingredienti e avvertenze.|Read ingredients and warnings.","📱 Ordina|📱 Order|Invia la richiesta e confermiamo i dettagli.|Send your request and we confirm the details.","🥗 Costruisci l’abitudine|🥗 Build the habit|Abbina dieta equilibrata e movimento.|Pair with a balanced diet and activity."].map((x,i)=>{const a=x.split("|");return`<div class="card step"><b>${i+1}</b><h3>${a[L]}</h3><p class="m">${a[2+L]}</p></div>`}).join("");
 $("#revs").innerHTML=[["Giulia, Milano","Ordine semplice e informazioni chiare.|Easy order and clear information."],["Marco, Roma","Assistenza gentile su WhatsApp.|Friendly support on WhatsApp."],["Sara, Bari","Pacco curato, lo uso nella mia routine.|Neatly packed, now part of my routine."]].map(r=>`<figure class="card" style="margin:0"><span class="star">★★★★★</span><p>${T(r[1])}</p><figcaption class="m">${r[0]} (${T("esempio|sample")})</figcaption></figure>`).join("");
 $("#faqs").innerHTML=["Quanto dura la spedizione?|How long is shipping?|Stima di 2–5 giorni lavorativi; isole e zone remote possono richiedere di più.|Estimated 2–5 working days; islands and remote areas may take longer.","Come si usano i prodotti?|How do I use the products?|Segui l’etichetta e chiedi a medico o farmacista in caso di dubbi.|Follow the label and ask a doctor or pharmacist if unsure.","Posso fare un reso?|Can I return an order?|Hai 14 giorni per il recesso, con le eccezioni per prodotti aperti indicate nella pagina Resi.|You have 14 days to withdraw, with exceptions for opened products set out under Returns."].map(x=>{const a=x.split("|");return`<details><summary>${a[L]}</summary><p>${a[2+L]}</p></details>`}).join("");
-const s=$("#sel").selectedIndex;
-$("#sel").innerHTML=(Object.keys(cart).length?`<option value="cart">${T("Il mio carrello|My cart")}</option>`:"")+P.map((p,i)=>`<option value="${i}">${T(p[0])}</option>`).join("");
-if(s>=0)$("#sel").selectedIndex=s;
+const sel=$("#sel"),old=sel.value,had=!!sel.querySelector('[value="cart"]');
+sel.innerHTML=(ids().length?`<option value="cart">${T("Il mio carrello|My cart")}</option>`:"")+P.map((p,i)=>`<option value="${i}">${T(p[0])}</option>`).join("");
+if(ids().length&&!had)sel.value="cart";else if(old&&sel.querySelector(`[value="${old}"]`))sel.value=old;
 $("#legal").innerHTML=["home|Home|Home","products|Prodotti|Products","about|Chi siamo|About","faq|FAQ|FAQ","contact|Contatti|Contact"].map(x=>{const a=x.split("|");return`<a href="#${a[0]}">${a[1+L]}</a>`}).join("")+LEGAL.map((l,i)=>`<button class="alt" data-legal="${i}">${T(l[0])}</button>`).join("");
-$("#n").textContent=Object.values(cart).reduce((a,b)=>a+b,0);
+$("#n").textContent=qty();
+$("#sum").textContent=ids().length?T("Carrello|Cart")+": "+ids().map(i=>cart[i]+" × "+T(P[i][0])).join(", ")+" · "+eur(total()):"";
+renderCart();
+try{localStorage.setItem("vbCart",JSON.stringify(cart))}catch(e){}
 }
 function legal(i){view=()=>legal(i);show(`<h2>${T(LEGAL[i][0])}</h2><p>${T(LEGAL[i][1])}</p>`)}
 document.addEventListener("click",e=>{
 const b=e.target.closest("button");if(!b)return;const d=b.dataset;
-if(b.id==="lang"){L=1-L;$("#out").textContent="";render()}
-else if(b.id==="cartBtn")bag();
+if(b.id==="lang"){L=1-L;render();if(view&&$("#dlg").open)view()}
+else if(b.id==="cartBtn")openCart();
 else if(b.id==="close")$("#dlg").close();
+else if(b.id==="cartClose")$("#cart").close();
+else if(b.id==="clear"){cart={};render()}
+else if(b.id==="checkout")send("cart");
 else if(d.view)detail(+d.view);
 else if(d.legal)legal(+d.legal);
-else if(d.add){cart[d.add]=(cart[d.add]||0)+1;render();bag()}
-else if(d.del){if(!--cart[d.del])delete cart[d.del];render();bag()}
-else if(d.order){$("#dlg").close();render();$("#sel").value=d.order;$("#contact").scrollIntoView()}
+else if(d.add){cart[d.add]=(cart[d.add]||0)+1;render();openCart()}
+else if(d.dec){if(!--cart[d.dec])delete cart[d.dec];render()}
+else if(d.del){delete cart[d.del];render()}
+else if(d.order){$("#dlg").close();picked=true;$("#sel").value=d.order;$("#contact").scrollIntoView()}
 });
-$("#form").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target),v=f.get("prod");
-const text=[T("Ordine VitaBalance IT|VitaBalance IT order"),f.get("nome"),f.get("tel"),f.get("city"),v==="cart"?summary():T(P[v][0]),f.get("msg")].filter(Boolean).join("\n");
-if(!WHATSAPP){$("#out").textContent=T("Demo: nulla è stato inviato. Il numero WhatsApp non è ancora configurato. Anteprima:|Demo: nothing was sent. The WhatsApp number is not set up yet. Preview:")+"\n"+text;return}
-open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(text),"_blank")});
-if(WHATSAPP){$("#wa").href="https://wa.me/"+WHATSAPP;$("#wa").target="_blank"}
+$("#cart").addEventListener("input",e=>{const k=e.target.dataset.f;if(k)F()[k].value=e.target.value});
+$("#sel").addEventListener("change",()=>picked=true);
+$("#form").addEventListener("submit",e=>{e.preventDefault();send($("#sel").value)});
+$("#wa").addEventListener("click",e=>{e.currentTarget.href=message(ids().length?"cart":picked?$("#sel").value:null)});
+try{const c=JSON.parse(localStorage.getItem("vbCart")||"{}");for(const i in c)if(P[i]&&Number.isInteger(c[i])&&c[i]>0)cart[i]=c[i]}catch(e){}
 render();
 if("IntersectionObserver"in window){document.documentElement.classList.add("js");const o=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){x.target.classList.add("on");o.unobserve(x.target)}}),{threshold:.05});document.querySelectorAll("section").forEach(s=>o.observe(s))}
 </script>
